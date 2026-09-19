@@ -2,5 +2,20 @@
   "common": {
     "title": "Samuel Meza — Frontend Developer",
     "description": "Professional portfolio of Samuel Meza, Frontend Developer with anime spirit"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© 2026 Samuel Meza. All rights reserved."
+  },
+  "themeToggle": {
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "localeSwitcher": {
+    "label": "Change language"
   }
 }
