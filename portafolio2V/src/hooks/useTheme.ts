@@ -5,6 +5,7 @@ import { useCallback, useSyncExternalStore } from 'react'
 type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'theme'
+const THEME_EVENT = 'theme-changed'
 
 function getSystemTheme(): Theme {
   if (typeof window === 'undefined') return 'dark'
@@ -25,9 +26,12 @@ function applyTheme(theme: Theme) {
 }
 
 function subscribe(callback: () => void) {
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', callback)
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  mediaQuery.addEventListener('change', callback)
+  window.addEventListener(THEME_EVENT, callback)
   return () => {
-    window.matchMedia('(prefers-color-scheme: dark)').removeEventListener('change', callback)
+    mediaQuery.removeEventListener('change', callback)
+    window.removeEventListener(THEME_EVENT, callback)
   }
 }
 
@@ -46,7 +50,7 @@ export default function useTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
     localStorage.setItem(STORAGE_KEY, next)
     applyTheme(next)
-    window.dispatchEvent(new Event('storage'))
+    window.dispatchEvent(new Event(THEME_EVENT))
   }, [theme])
 
   return { theme, toggleTheme }

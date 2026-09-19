@@ -1,20 +1,19 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useRouter, usePathname } from '@/i18n/routing'
+import { useRouter } from '@/i18n/routing'
 import { Globe } from 'lucide-react'
 import useLocale from '@/hooks/useLocale'
 
 export default function LocaleSwitcher() {
   const t = useTranslations('localeSwitcher')
   const router = useRouter()
-  const pathname = usePathname()
   const locale = useLocale()
 
   const nextLocale = locale === 'es' ? 'en' : 'es'
 
   function handleToggle() {
-    router.replace(pathname, { locale: nextLocale })
+    router.replace('/', { locale: nextLocale })
   }
 
   return (

@@ -1,7 +1,6 @@
-import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { renderWithIntl } from '../../helpers/render-with-intl'
 import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { renderWithIntl } from '../../helpers/render-with-intl'
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher'
 
 const mockReplace = vi.fn()
@@ -37,13 +36,13 @@ describe('LocaleSwitcher', () => {
     expect(screen.getByText('es')).toBeInTheDocument()
   })
 
-  it('calls router.replace with next locale on click', async () => {
+  it('calls router.replace with "/" and next locale on click', async () => {
     const user = userEvent.setup()
     renderWithIntl(<LocaleSwitcher />, { locale: 'es' })
 
     const button = screen.getByRole('button')
     await user.click(button)
 
-    expect(mockReplace).toHaveBeenCalledWith('/es', { locale: 'en' })
+    expect(mockReplace).toHaveBeenCalledWith('/', { locale: 'en' })
   })
 })
