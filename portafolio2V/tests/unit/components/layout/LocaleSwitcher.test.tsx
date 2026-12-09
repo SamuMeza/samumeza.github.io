@@ -36,7 +36,7 @@ describe('LocaleSwitcher', () => {
     expect(screen.getByText('es')).toBeInTheDocument()
   })
 
-  it('calls router.replace with "/" and next locale on click', async () => {
+  it('calls router.replace with "/" and next locale on click (es → en)', async () => {
     const user = userEvent.setup()
     renderWithIntl(<LocaleSwitcher />, { locale: 'es' })
 
@@ -44,5 +44,21 @@ describe('LocaleSwitcher', () => {
     await user.click(button)
 
     expect(mockReplace).toHaveBeenCalledWith('/', { locale: 'en' })
+  })
+
+  it('calls router.replace with "/" and next locale on click (en → es)', async () => {
+    const user = userEvent.setup()
+    renderWithIntl(<LocaleSwitcher />, { locale: 'en' })
+
+    const button = screen.getByRole('button')
+    await user.click(button)
+
+    expect(mockReplace).toHaveBeenCalledWith('/', { locale: 'es' })
+  })
+
+  it('shows "en" when current locale is English', () => {
+    renderWithIntl(<LocaleSwitcher />, { locale: 'en' })
+
+    expect(screen.getByText('en')).toBeInTheDocument()
   })
 })

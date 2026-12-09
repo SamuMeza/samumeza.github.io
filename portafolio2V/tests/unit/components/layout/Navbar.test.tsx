@@ -24,8 +24,10 @@ vi.mock('next-intl/server', () => ({
   getTranslations: async () => (key: string) => {
     const translations: Record<string, string> = {
       home: 'Inicio',
+      about: 'Sobre mí',
       projects: 'Proyectos',
       contact: 'Contacto',
+      menu: 'Menú de navegación',
     }
     return translations[key] ?? key
   },
@@ -42,8 +44,9 @@ describe('Navbar', () => {
     renderWithIntl(await Navbar())
 
     expect(screen.getByText('Inicio')).toBeInTheDocument()
+    expect(screen.getByText('Sobre mí')).toBeInTheDocument()
     expect(screen.getByText('Proyectos')).toBeInTheDocument()
-    expect(screen.getByText('Contacto')).toBeInTheDocument()
+    expect(screen.getAllByText('Contacto').length).toBeGreaterThan(0)
   })
 
   it('contains ThemeToggle and LocaleSwitcher buttons', async () => {

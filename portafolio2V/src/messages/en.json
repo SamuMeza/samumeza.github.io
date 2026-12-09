@@ -5,11 +5,91 @@
   },
   "nav": {
     "home": "Home",
+    "about": "About me",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Navigation menu"
+  },
+  "hero": {
+    "badge": "Front-end Developer",
+    "greeting": "Hi, my name is",
+    "name": "Samuel Meza",
+    "description": "Programming student passionate about technology, web development and anime art. I build clear, functional interfaces with attention to detail.",
+    "ctaProjects": "Explore projects",
+    "ctaAbout": "About me",
+    "captionName": "Samuel Isaac Meza",
+    "captionRole": "Front-end · 2025",
+    "imageAlt": "Anime-style illustration of Samuel Meza, Front-end developer"
+  },
+  "about": {
+    "label": "Profile",
+    "title": "About me",
+    "paragraph1": "I'm Samuel Isaac Meza Tocuyo. I've been passionate about technology since I was a kid, and as I grew up I got into web development. I built this portfolio to introduce myself and showcase my current skills.",
+    "paragraph2": "I enjoy learning about the software world and I try to improve every day to become a proactive developer, able to solve real problems on the web while growing both technically and personally.",
+    "skillsTitle": "Current skills",
+    "skillsSubtitle": "Front-end technical foundation",
+    "skillsNote": "A solid focus on web fundamentals without relying on heavy libraries, mastering the browser's core.",
+    "skills": {
+      "html": "HTML5",
+      "css": "CSS3",
+      "js": "JavaScript",
+      "responsive": "Responsive",
+      "git": "Git & GitHub"
+    }
+  },
+  "projects": {
+    "label": "Recent work",
+    "title": "Projects",
+    "filters": {
+      "all": "All",
+      "landing": "Landing Page",
+      "app": "Web App"
+    },
+    "viewProject": "View project",
+    "viewRepo": "View repository",
+    "repoOnGithub": "GitHub repo",
+    "reposTitle": "More repositories",
+    "imageAlt": "Illustration of the {title} project",
+    "items": {
+      "lavaDora": {
+        "title": "Lava-Dora",
+        "stack": "HTML · CSS · JavaScript",
+        "description": "Landing page for a washing machine business. Built with plain HTML, CSS and JavaScript."
+      },
+      "calculadora": {
+        "title": "Cal-cu-la-dora",
+        "stack": "HTML · CSS · JavaScript",
+        "description": "A basic but effective calculator project built entirely with vanilla technologies."
+      },
+      "todo": {
+        "title": "To-do list",
+        "stack": "HTML · CSS · JavaScript",
+        "description": "A simple task list with features to add, delete and mark tasks as completed."
+      }
+    },
+    "repos": {
+      "delegaProject": {
+        "description": "Management panel for a school tutoring service: landing page, WhatsApp orders and admin dashboard built with React, Supabase and Tailwind."
+      },
+      "dictionaryJS": {
+        "description": "English dictionary connected to a public API: meanings, antonyms, synonyms and pronunciation audio."
+      },
+      "batApp": {
+        "description": "App showcasing Batman universe characters, locations, timelines and concepts."
+      }
+    }
+  },
+  "contact": {
+    "label": "Feedback & collaboration",
+    "title": "Shall we talk about your next project?",
+    "description": "Before you leave, here's my email in case you want to share feedback or connect. I'd really appreciate it.",
+    "cardTitle": "My Personal Email",
+    "email": "samu12meza@gmail.com"
   },
   "footer": {
-    "copyright": "© 2026 Samuel Meza. All rights reserved."
+    "madeBy": "Made by Samuel Meza",
+    "year": "2025",
+    "studio": "SamuMeza Studio"
   },
   "themeToggle": {
     "light": "Light mode",

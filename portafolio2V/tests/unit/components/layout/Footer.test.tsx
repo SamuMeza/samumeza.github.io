@@ -6,7 +6,9 @@ import { screen } from '@testing-library/react'
 vi.mock('next-intl/server', () => ({
   getTranslations: async () => (key: string) => {
     const translations: Record<string, string> = {
-      copyright: '© 2026 Samuel Meza. Todos los derechos reservados.',
+      madeBy: 'Hecho por Samuel Meza',
+      year: '2025',
+      studio: 'SamuMeza Studio',
     }
     return translations[key] ?? key
   },
@@ -19,11 +21,10 @@ describe('Footer', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 
-  it('renders translated copyright text', async () => {
+  it('renders the author credit and studio name', async () => {
     renderWithIntl(await Footer())
 
-    expect(
-      screen.getByText('© 2026 Samuel Meza. Todos los derechos reservados.')
-    ).toBeInTheDocument()
+    expect(screen.getByText('Hecho por Samuel Meza · 2025')).toBeInTheDocument()
+    expect(screen.getByText('SamuMeza Studio')).toBeInTheDocument()
   })
 })

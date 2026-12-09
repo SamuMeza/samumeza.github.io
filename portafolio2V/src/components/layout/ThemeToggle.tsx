@@ -10,14 +10,15 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="rounded-md p-2 text-foreground/60 transition-colors hover:text-foreground"
+      className="rounded p-2 text-on-surface-variant transition-colors duration-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       aria-label={theme === 'dark' ? t('light') : t('dark')}
     >
       {theme === 'dark' ? (
-        <Sun className="h-5 w-5" />
+        <Sun className="size-5" aria-hidden="true" />
       ) : (
-        <Moon className="h-5 w-5" />
+        <Moon className="size-5" aria-hidden="true" />
       )}
     </button>
   )

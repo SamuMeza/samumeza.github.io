@@ -8,7 +8,7 @@ const STORAGE_KEY = 'theme'
 const THEME_EVENT = 'theme-changed'
 
 function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
@@ -20,9 +20,7 @@ function getStoredTheme(): Theme | null {
 }
 
 function applyTheme(theme: Theme) {
-  const root = document.documentElement
-  root.classList.remove('dark', 'light')
-  root.classList.add(theme)
+  document.documentElement.setAttribute('data-theme', theme)
 }
 
 function subscribe(callback: () => void) {
@@ -40,7 +38,7 @@ function getSnapshot() {
 }
 
 function getServerSnapshot() {
-  return 'dark' as Theme
+  return 'light' as Theme
 }
 
 export default function useTheme() {
