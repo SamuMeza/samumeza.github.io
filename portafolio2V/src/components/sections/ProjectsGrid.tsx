@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import ProjectCard from '@/components/ui/ProjectCard'
 import Chip from '@/components/ui/Chip'
+import Reveal from '@/components/animation/Reveal'
 import { projectFilters } from '@/lib/projects'
 import type { Project } from '@/types/project'
 
@@ -36,20 +37,21 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleProjects.map((project) => {
+        {visibleProjects.map((project, index) => {
           const title = t(`items.${project.id}.title`)
 
           return (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              title={title}
-              stack={t(`items.${project.id}.stack`)}
-              description={t(`items.${project.id}.description`)}
-              imageAlt={t('imageAlt', { title })}
-              viewProjectLabel={t('viewProject')}
-              viewRepoLabel={t('viewRepo')}
-            />
+            <Reveal key={project.id} className="h-full" delay={index * 0.05}>
+              <ProjectCard
+                project={project}
+                title={title}
+                stack={t(`items.${project.id}.stack`)}
+                description={t(`items.${project.id}.description`)}
+                imageAlt={t('imageAlt', { title })}
+                viewProjectLabel={t('viewProject')}
+                viewRepoLabel={t('viewRepo')}
+              />
+            </Reveal>
           )
         })}
       </div>

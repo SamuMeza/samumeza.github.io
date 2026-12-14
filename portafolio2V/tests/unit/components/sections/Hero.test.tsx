@@ -33,4 +33,14 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: /Sobre mí/i })).toHaveAttribute('href', '#sobre-mi')
   })
+
+  it('renders the CV download call to action', async () => {
+    renderWithIntl(await Hero())
+
+    const cvLink = screen.getByRole('link', { name: /Descargar CV/i })
+
+    expect(cvLink).toHaveAttribute('href', '/CV_SamuelMeza.pdf')
+    expect(cvLink).toHaveAttribute('download', 'CV_SamuelMeza.pdf')
+    expect(cvLink).toHaveAttribute('type', 'application/pdf')
+  })
 })

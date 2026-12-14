@@ -23,7 +23,7 @@ export default function ProjectCard({
   viewRepoLabel,
 }: ProjectCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-colors duration-100 hover:border-primary">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-md">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-outline-variant bg-surface-container">
         <Image
           src={project.image}
@@ -48,7 +48,10 @@ export default function ProjectCard({
             className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors duration-100 hover:text-primary-container"
           >
             {viewProjectLabel}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowUpRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </a>
 
           <a

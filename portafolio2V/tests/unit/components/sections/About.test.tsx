@@ -22,13 +22,29 @@ describe('About', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Sobre mí' })).toBeInTheDocument()
   })
 
-  it('renders the current skills chips', async () => {
+  it('renders the grouped skill chips', async () => {
     renderWithIntl(await About())
 
-    expect(screen.getByText('HTML5')).toBeInTheDocument()
-    expect(screen.getByText('CSS3')).toBeInTheDocument()
-    expect(screen.getByText('JavaScript')).toBeInTheDocument()
-    expect(screen.getByText('Responsive')).toBeInTheDocument()
-    expect(screen.getByText('Git & GitHub')).toBeInTheDocument()
+    for (const skill of ['React', 'Next.js', 'Tailwind CSS', 'Supabase', 'REST API', 'Vitest']) {
+      expect(screen.getByText(skill)).toBeInTheDocument()
+    }
+
+    expect(screen.getAllByText('TypeScript').length).toBeGreaterThan(0)
+  })
+
+  it('renders the education summary with hours', async () => {
+    renderWithIntl(await About())
+
+    expect(screen.getAllByText(/EDteam/i).length).toBeGreaterThan(0)
+    expect(screen.getByText('Frontend con JavaScript')).toBeInTheDocument()
+    expect(screen.getByText(/46h/)).toBeInTheDocument()
+    expect(screen.getByText('Programación desde cero')).toBeInTheDocument()
+    expect(screen.getByText(/33h/)).toBeInTheDocument()
+  })
+
+  it('renders the language levels', async () => {
+    renderWithIntl(await About())
+
+    expect(screen.getByText(/Inglés básico/i)).toBeInTheDocument()
   })
 })

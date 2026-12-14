@@ -55,4 +55,13 @@ describe('Navbar', () => {
     const buttons = screen.getAllByRole('button')
     expect(buttons.length).toBeGreaterThanOrEqual(2)
   })
+
+  it('renders the mobile menu toggle collapsed by default', async () => {
+    renderWithIntl(await Navbar())
+
+    const toggle = screen.getByRole('button', { name: 'Menú de navegación' })
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveAttribute('aria-controls', 'mobile-nav-panel')
+  })
 })

@@ -1,7 +1,7 @@
 {
   "common": {
     "title": "Samuel Meza — Frontend Developer",
-    "description": "Professional portfolio of Samuel Meza, Frontend Developer with anime spirit"
+    "description": "Portfolio of Samuel Meza, Junior Frontend Developer with anime spirit"
   },
   "nav": {
     "home": "Home",
@@ -11,30 +11,66 @@
     "menu": "Navigation menu"
   },
   "hero": {
-    "badge": "Front-end Developer",
+    "badge": "Junior Frontend",
     "greeting": "Hi, my name is",
     "name": "Samuel Meza",
-    "description": "Programming student passionate about technology, web development and anime art. I build clear, functional interfaces with attention to detail.",
+    "description": "Junior Frontend Developer from Venezuela, focused on fully remote opportunities. I build responsive interfaces with React, JavaScript and Supabase, backed by solid fundamentals, testing and an AI-assisted workflow.",
     "ctaProjects": "Explore projects",
     "ctaAbout": "About me",
+    "ctaCv": "Download CV",
     "captionName": "Samuel Isaac Meza",
-    "captionRole": "Front-end · 2025",
-    "imageAlt": "Anime-style illustration of Samuel Meza, Front-end developer"
+    "captionRole": "Junior Frontend · 2026",
+    "imageAlt": "Anime-style illustration of Samuel Meza, Junior Frontend developer"
   },
   "about": {
     "label": "Profile",
     "title": "About me",
-    "paragraph1": "I'm Samuel Isaac Meza Tocuyo. I've been passionate about technology since I was a kid, and as I grew up I got into web development. I built this portfolio to introduce myself and showcase my current skills.",
-    "paragraph2": "I enjoy learning about the software world and I try to improve every day to become a proactive developer, able to solve real problems on the web while growing both technically and personally.",
+    "paragraph1": "I'm Samuel Isaac Meza Tocuyo, a Junior Frontend Developer. I've been learning since 2021 and have completed over 100 certified hours at EDteam, covering JavaScript, React, TypeScript and testing tracks that I keep expanding every day.",
+    "paragraph2": "I work with a structured flow that combines Spec-Driven Development and AI assistance to plan, review and debug code iteratively. I'm looking for fully remote positions where I can contribute and keep growing.",
     "skillsTitle": "Current skills",
-    "skillsSubtitle": "Front-end technical foundation",
-    "skillsNote": "A solid focus on web fundamentals without relying on heavy libraries, mastering the browser's core.",
+    "skillsSubtitle": "Junior Frontend · React · JavaScript",
+    "skillsNote": "Responsive interfaces with React and Supabase, basic typing with TypeScript and tests with Vitest.",
     "skills": {
-      "html": "HTML5",
-      "css": "CSS3",
-      "js": "JavaScript",
-      "responsive": "Responsive",
-      "git": "Git & GitHub"
+      "frontend": {
+        "title": "Frontend",
+        "html": "HTML5",
+        "css": "CSS3",
+        "js": "JavaScript (ES6+)",
+        "react": "React",
+        "next": "Next.js",
+        "tailwind": "Tailwind CSS",
+        "typescript": "TypeScript",
+        "responsive": "Responsive"
+      },
+      "data": {
+        "title": "Data & tools",
+        "supabase": "Supabase",
+        "rest": "REST API",
+        "git": "Git & GitHub"
+      },
+      "quality": {
+        "title": "Quality",
+        "vitest": "Vitest",
+        "bun": "Bun",
+        "sdd": "SDD + AI"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "subtitle": "EDteam · continuous learning",
+      "items": {
+        "frontendJs": "Frontend with JavaScript",
+        "programmingFromZero": "Programming from scratch",
+        "react": "React, Hooks & state",
+        "typescript": "TypeScript",
+        "testing": "Testing with JavaScript",
+        "git": "Git and GitHub",
+        "sdd": "Spec-Driven Development"
+      }
+    },
+    "languages": {
+      "title": "Languages",
+      "value": "Spanish (native) · English basic (technical reading)"
     }
   },
   "projects": {
@@ -54,22 +90,22 @@
       "lavaDora": {
         "title": "Lava-Dora",
         "stack": "HTML · CSS · JavaScript",
-        "description": "Landing page for a washing machine business. Built with plain HTML, CSS and JavaScript."
+        "description": "Landing page for a washing machine business, built with plain HTML, CSS and JavaScript while keeping the layout responsive."
       },
       "calculadora": {
         "title": "Cal-cu-la-dora",
         "stack": "HTML · CSS · JavaScript",
-        "description": "A basic but effective calculator project built entirely with vanilla technologies."
+        "description": "Interactive calculator to practice JavaScript logic and DOM handling without frameworks."
       },
       "todo": {
         "title": "To-do list",
         "stack": "HTML · CSS · JavaScript",
-        "description": "A simple task list with features to add, delete and mark tasks as completed."
+        "description": "Task list with localStorage CRUD: add, delete and mark tasks as completed."
       }
     },
     "repos": {
       "delegaProject": {
-        "description": "Management panel for a school tutoring service: landing page, WhatsApp orders and admin dashboard built with React, Supabase and Tailwind."
+        "description": "Management panel for a school support service: category-based orders sent via WhatsApp, login and full CRUD in Supabase for clients, jobs and costs, with per-order tracking."
       },
       "dictionaryJS": {
         "description": "English dictionary connected to a public API: meanings, antonyms, synonyms and pronunciation audio."
@@ -82,13 +118,15 @@
   "contact": {
     "label": "Feedback & collaboration",
     "title": "Shall we talk about your next project?",
-    "description": "Before you leave, here's my email in case you want to share feedback or connect. I'd really appreciate it.",
+    "description": "Before you leave, here's my email and my CV in case you want to share feedback, connect or review my profile calmly. I'd really appreciate it.",
     "cardTitle": "My Personal Email",
-    "email": "samu12meza@gmail.com"
+    "email": "samu12meza@gmail.com",
+    "cvTitle": "Download CV",
+    "cvFile": "CV_SamuelMeza.pdf · PDF"
   },
   "footer": {
     "madeBy": "Made by Samuel Meza",
-    "year": "2025",
+    "year": "2026",
     "studio": "SamuMeza Studio"
   },
   "themeToggle": {

@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import ThemeToggle from './ThemeToggle'
 import LocaleSwitcher from './LocaleSwitcher'
+import MobileNav from './MobileNav'
 
 export default async function Navbar() {
   const t = await getTranslations('nav')
@@ -16,7 +17,7 @@ export default async function Navbar() {
     <header className="sticky top-0 z-50 border-b border-outline-variant bg-background/95 backdrop-blur">
       <nav
         aria-label={t('menu')}
-        className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+        className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
       >
         <a href="#inicio" className="flex items-center gap-3">
           <span className="grid size-9 place-items-center rounded bg-primary font-display text-sm font-extrabold text-on-primary">
@@ -33,7 +34,7 @@ export default async function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-on-surface transition-colors duration-100 hover:text-primary"
+                  className="relative text-sm font-medium text-on-surface transition-colors duration-100 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-200 hover:text-primary hover:after:w-full"
                 >
                   {link.label}
                 </a>
@@ -46,12 +47,7 @@ export default async function Navbar() {
             <LocaleSwitcher />
           </div>
 
-          <a
-            href="#contacto"
-            className="text-sm font-semibold text-primary transition-colors duration-100 hover:text-primary-container md:hidden"
-          >
-            {t('contact')}
-          </a>
+          <MobileNav links={links} menuLabel={t('menu')} />
         </div>
       </nav>
     </header>

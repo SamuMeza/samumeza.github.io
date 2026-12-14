@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Mulish, Instrument_Sans, Spline_Sans_Mono } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -29,7 +30,7 @@ const splineSansMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   title: 'SamuMeza Studio — Front-end Developer',
   description:
-    'Portafolio de Samuel Meza, desarrollador Front-end: interfaces claras, funcionales y con atención al detalle.',
+    'Portafolio de Samuel Meza, desarrollador Frontend Junior: interfaces responsivas con React, JavaScript y Supabase.',
 };
 
 interface LocaleLayoutProps {
@@ -58,14 +59,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       className={`${mulish.variable} ${instrumentSans.variable} ${splineSansMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t="light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})()`,
-          }}
-        />
-      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t="light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})()`}
+        </Script>
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <main className="flex-1">{children}</main>

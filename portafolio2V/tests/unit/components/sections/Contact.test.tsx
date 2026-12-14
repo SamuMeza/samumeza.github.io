@@ -32,4 +32,14 @@ describe('Contact', () => {
       'mailto:samu12meza@gmail.com'
     )
   })
+
+  it('renders a CV download card', async () => {
+    renderWithIntl(await Contact())
+
+    const cvLink = screen.getByRole('link', { name: /CV_SamuelMeza\.pdf/i })
+
+    expect(cvLink).toHaveAttribute('href', '/CV_SamuelMeza.pdf')
+    expect(cvLink).toHaveAttribute('download', 'CV_SamuelMeza.pdf')
+    expect(cvLink).toHaveAttribute('type', 'application/pdf')
+  })
 })

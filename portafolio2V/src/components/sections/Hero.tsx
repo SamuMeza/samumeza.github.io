@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { ArrowDown, CodeXml } from 'lucide-react'
+import { ArrowDown, CodeXml, FileDown } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import Chip from '@/components/ui/Chip'
+import Typewriter from '@/components/animation/Typewriter'
 
 export default async function Hero() {
   const t = await getTranslations('hero')
@@ -27,28 +28,40 @@ export default async function Hero() {
           <div className="flex flex-wrap gap-3">
             <Button href="#proyectos">
               {t('ctaProjects')}
-              <ArrowDown className="size-4" aria-hidden="true" />
+              <ArrowDown
+                className="size-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
             </Button>
             <Button href="#sobre-mi" variant="secondary">
               {t('ctaAbout')}
             </Button>
+            <Button
+              href="/CV_SamuelMeza.pdf"
+              download="CV_SamuelMeza.pdf"
+              type="application/pdf"
+              variant="secondary"
+            >
+              {t('ctaCv')}
+              <FileDown className="size-4" aria-hidden="true" />
+            </Button>
           </div>
         </div>
 
-        <figure className="rounded-xl border border-outline-variant bg-surface-container-lowest p-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-container">
+        <figure className="group rounded-xl border border-outline-variant bg-surface-container-lowest p-2 transition-all duration-300 hover:border-primary hover:ring-2 hover:ring-primary/30">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-container">
             <Image
               src="/images/avatar.jpeg"
               alt={t('imageAlt')}
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
           <figcaption className="flex items-center justify-between gap-3 px-2 py-3 font-mono text-xs uppercase tracking-widest text-on-surface-variant">
             <span>{t('captionName')}</span>
-            <span className="text-primary">{t('captionRole')}</span>
+            <Typewriter text={t('captionRole')} className="text-primary" />
           </figcaption>
         </figure>
       </div>
